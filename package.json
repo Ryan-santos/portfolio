@@ -8,6 +8,7 @@
         "url": "https://ryancode.dev"
     },
     "type": "module",
+    "packageManager": "pnpm@11.25.0",
     "engines": {
         "node": "^26"
     },
@@ -24,7 +25,8 @@
         "@nuxtjs/color-mode": "^4.2.0",
         "eslint": "^10.17.0",
         "eslint-plugin-better-tailwindcss": "^4.12.0",
-        "nuxt": "^4.7.1"
+        "nuxt": "^4.7.1",
+        "typescript": "^6.0.3"
     },
     "dependencies": {
         "@nuxt/eslint": "^1.17.0",
@@ -33,6 +35,7 @@
         "@vueuse/core": "^15.1.0",
         "@vueuse/nuxt": "^15.1.0",
         "nuxt-gtag": "^5.1.0",
-        "tailwindcss": "^4.3.5"
+        "tailwindcss": "^4.3.5",
+        "vue": "^3.5.48"
     }
 }
