@@ -222,7 +222,7 @@ export default withNuxt()
                     lineBreakStyle: "windows"
                 }
             ],
-            "better-tailwindcss/no-unregistered-classes": [
+            "better-tailwindcss/no-unknown-classes": [
                 "warn",
                 {
                     detectComponentClasses: true
