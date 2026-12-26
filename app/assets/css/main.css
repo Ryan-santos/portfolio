@@ -32,7 +32,12 @@
 
 @layer base {
     :root {
+        color-scheme: light;
         animation: 20s linear infinite swap-colors;
+    }
+
+    :root.dark {
+        color-scheme: dark;
     }
 
     @keyframes swap-colors {
