@@ -2,19 +2,11 @@
     <component
         :is="href ? NuxtLink : 'button'"
         :href="href"
-        class="
-            group/button relative inline-block text-lg font-semibold tracking-wide transition-all
-            duration-300 select-none
-            before:absolute before:inset-0 before:transition-all before:duration-300
-            before:clip-path-4
-            after:absolute after:inset-0 after:transition-all after:duration-300 after:clip-path-4
-            hover:scale-105 hover:before:translate-x-1.5 hover:before:translate-y-1.5
-            activated:scale-100 activated:cursor-not-allowed activated:hover:before:translate-x-0
-        "
+        class="group/button relative inline-block text-lg font-semibold tracking-wide transition-all duration-300 select-none before:absolute before:inset-0 before:transition-all before:duration-300 before:clip-path-4 after:absolute after:inset-0 after:transition-all after:duration-300 after:clip-path-4 hover:scale-105 hover:before:translate-x-1.5 hover:before:translate-y-1.5 activated:scale-100 activated:cursor-not-allowed activated:hover:before:translate-x-0"
         :class="[
             _color,
             {
-                'activated': activated,
+                activated: activated,
                 'px-4 py-2': !noPadding
             }
         ]"
@@ -28,17 +20,20 @@
 <script setup lang="ts">
     import { NuxtLink } from "#components";
 
-    const props = withDefaults(defineProps<{
-        color?: "primary" | "secondary" | "white" | "outline" | "custom"
-        noPadding?: boolean
-        activated?: boolean
-        href?: string
-    }>(), {
-        color: "primary",
-        noPadding: false,
-        activated: false,
-        href: ""
-    });
+    const props = withDefaults(
+        defineProps<{
+            color?: "primary" | "secondary" | "white" | "outline" | "custom";
+            noPadding?: boolean;
+            activated?: boolean;
+            href?: string;
+        }>(),
+        {
+            color: "primary",
+            noPadding: false,
+            activated: false,
+            href: ""
+        }
+    );
 
     const _color = computed(() => {
         return /* @tw */ {

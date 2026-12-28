@@ -4,13 +4,13 @@
         enterToClass="opacity-100"
     >
         <template
-            v-for="value, key in _text"
+            v-for="(value, key) in _text"
             :key="key"
         >
             <span
                 v-if="value !== '.'"
                 class="relative left-0 transition-all duration-300"
-                :class="{ 'text-primary': _text[key+1] === '.' }"
+                :class="{ 'text-primary': _text[key + 1] === '.' }"
             >
                 {{ value }}
             </span>
@@ -24,7 +24,7 @@
 
 <script setup lang="ts">
     const props = defineProps<{
-        text: string
+        text: string;
     }>();
 
     const _text = ref("");

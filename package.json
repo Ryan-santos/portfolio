@@ -18,18 +18,21 @@
         "generate": "nuxt generate",
         "preview": "nuxt preview",
         "postinstall": "nuxt prepare",
-        "lint": "eslint ."
+        "lint": "oxlint",
+        "lint:fix": "oxlint --fix",
+        "format": "oxfmt .",
+        "format:check": "oxfmt --check ."
     },
     "devDependencies": {
         "@nuxt/icon": "^2.6.5",
         "@nuxtjs/color-mode": "^4.2.0",
-        "eslint": "^10.17.0",
-        "eslint-plugin-better-tailwindcss": "^4.12.0",
         "nuxt": "^4.7.1",
+        "oxfmt": "^0.84.0",
+        "oxlint": "^1.99.0",
+        "oxlint-tsgolint": "^7.1.2000",
         "typescript": "^6.0.3"
     },
     "dependencies": {
-        "@nuxt/eslint": "^1.17.0",
         "@nuxt/fonts": "^1.2.2",
         "@tailwindcss/vite": "^4.3.5",
         "@vueuse/core": "^15.1.0",

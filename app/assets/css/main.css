@@ -4,17 +4,17 @@
     --font-sans: "Urbanist";
     --font-title: "Arkhip";
 
-    --color-primary-base: #2250F4;
-    --color-secondary-base: #00DC82;
+    --color-primary-base: #2250f4;
+    --color-secondary-base: #00dc82;
 
     --color-primary: var(--color-primary-base);
     --color-secondary: var(--color-secondary-base);
 
     --color-light: #ffffff;
-    --color-light-100: #EEEEEE;
+    --color-light-100: #eeeeee;
 
-    --color-dark: #0C0D13;
-    --color-dark-100: #18191F;
+    --color-dark: #0c0d13;
+    --color-dark-100: #18191f;
 
     --color-background: light-dark(var(--color-light), var(--color-dark));
     --color-background-100: light-dark(var(--color-light-100), var(--color-dark-100));
@@ -48,7 +48,7 @@
     }
 
     *::selection {
-        @apply text-light bg-primary;
+        @apply bg-primary text-light;
     }
 
     @supports (scrollbar-width: auto) {
@@ -75,22 +75,15 @@
     }
 
     body {
-        @apply
-            bg-background
-            text-contrast
-            text-base
-            text-center
-            sm:text-left
-            transition-colors
-            duration-500
-        ;
+        @apply bg-background text-center text-base text-contrast transition-colors duration-500 sm:text-left;
     }
 
     h1 {
-        @apply sm:text-4xl
+        @apply sm:text-4xl;
     }
 
-    h1, h2 {
+    h1,
+    h2 {
         @apply text-3xl;
     }
 
@@ -106,7 +99,8 @@
         @apply text-lg;
     }
 
-    h6, p {
+    h6,
+    p {
         @apply text-base;
     }
 
@@ -120,15 +114,15 @@
     }
 
     hr {
-        @apply border-t border-current opacity-20
+        @apply border-t border-current opacity-20;
     }
 
     [containerAnime] [anime] {
-        @apply translate-y-12 opacity-0 transition-all duration-500 ease-[cubic-bezier(0.250,0.460,0.450,0.940)]
+        @apply translate-y-12 opacity-0 transition-all duration-500 ease-[cubic-bezier(0.250,0.460,0.450,0.940)];
     }
 
     [containerAnime] [anime]._ANIME {
-        @apply translate-none opacity-100
+        @apply translate-none opacity-100;
     }
 }
 

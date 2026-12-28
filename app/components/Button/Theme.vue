@@ -7,18 +7,13 @@
                 class="hidden opacity-0"
                 :checked="$colorMode.value === 'dark'"
                 @change="ColorModePreference($event)"
-            >
+            />
             <label
                 for="check_tema_modo"
-                class="
-                    relative z-0 block size-auto cursor-pointer bg-background-100 text-contrast/30
-                    clip-path-1
-                "
+                class="relative z-0 block size-auto cursor-pointer bg-background-100 text-contrast/30 clip-path-1"
             >
                 <span
-                    class="
-                        absolute inset-0 block h-full w-1/2 transition-all duration-200 ease-linear
-                    "
+                    class="absolute inset-0 block h-full w-1/2 transition-all duration-200 ease-linear"
                     :class="{ 'translate-x-full': $colorMode.value == 'dark' }"
                 >
                     <span class="block size-full bg-primary clip-path-1" />
@@ -44,6 +39,8 @@
 
 <script setup lang="ts">
     const ColorModePreference = (event: Event) => {
-        (event.target as HTMLInputElement).checked ? useColorMode().preference = "dark" : useColorMode().preference = "light";
+        const { checked } = event.target as HTMLInputElement;
+
+        useColorMode().preference = checked ? "dark" : "light";
     };
 </script>

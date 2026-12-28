@@ -13,22 +13,13 @@
 
         <footer>
             <article class="container pb-6">
-                <hr class="my-8">
-                <div
-                    class="
-                        flex flex-col items-center justify-between gap-8
-                        md:flex-row
-                    "
-                >
+                <hr class="my-8" />
+                <div class="flex flex-col items-center justify-between gap-8 md:flex-row">
                     <div class="flex flex-row items-end gap-4">
                         <Logo />
-                        <span class="font-title text-xs leading-none">
-                            v{{ version }}
-                        </span>
+                        <span class="font-title text-xs leading-none"> v{{ version }} </span>
                     </div>
-                    <p>
-                        Copyright © {{ new Date().getFullYear() }}. Todos os direitos reservados.
-                    </p>
+                    <p>Copyright © {{ new Date().getFullYear() }}. Todos os direitos reservados.</p>
                     <SocialMedia />
                 </div>
             </article>
@@ -44,12 +35,12 @@
         idChild: "child_anime",
         windowTop: 0,
 
-        active () {
+        active() {
             this.elements = document.querySelectorAll<HTMLDivElement>("[containerAnime]");
         },
 
-        scroll () {
-            const windowTop = window.scrollY + ((window.innerHeight * 4) / 6);
+        scroll() {
+            const windowTop = window.scrollY + (window.innerHeight * 4) / 6;
 
             this.elements!.forEach((element) => {
                 if (windowTop! > element.offsetTop) {

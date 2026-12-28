@@ -1,17 +1,13 @@
 <template>
     <div class="flex flex-row items-center gap-6">
         <a
-            v-for="value, key in socialMedia"
+            v-for="(value, key) in socialMedia"
             :key="key"
             :href="value.link"
             target="_blank"
         >
             <Button
-                class="
-                    p-2
-                    before:!clip-path-2
-                    after:!clip-path-2
-                "
+                class="p-2 before:!clip-path-2 after:!clip-path-2"
                 noPadding
             >
                 <Icon
@@ -25,7 +21,7 @@
 
 <script setup lang="ts">
     class SocialMedia {
-        constructor (
+        constructor(
             public name: string,
             public link: string,
             public icon: string
@@ -38,15 +34,7 @@
             "https://www.linkedin.com/in/ryan-santos-felix/",
             "bi:linkedin"
         ),
-        new SocialMedia(
-            "github",
-            "https://github.com/Ryan-santos",
-            "bi:github"
-        ),
-        new SocialMedia(
-            "instagram",
-            "https://www.instagram.com/ryan.santos.felix",
-            "bi:instagram"
-        )
+        new SocialMedia("github", "https://github.com/Ryan-santos", "bi:github"),
+        new SocialMedia("instagram", "https://www.instagram.com/ryan.santos.felix", "bi:instagram")
     ];
 </script>

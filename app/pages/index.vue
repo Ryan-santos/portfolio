@@ -11,40 +11,21 @@
                     anime
                 />
                 <div
-                    class="
-                        absolute right-0 bottom-0 hidden size-[10vw] bg-primary
-                        sm:block
-                    "
+                    class="absolute right-0 bottom-0 hidden size-[10vw] bg-primary sm:block"
                     anime
                 />
-                <div
-                    class="
-                        absolute inset-0 z-10 h-full backdrop-blur-[300px]
-                        sm:h-[200%]
-                    "
-                />
+                <div class="absolute inset-0 z-10 h-full backdrop-blur-[300px] sm:h-[200%]" />
             </div>
             <article
-                class="
-                    relative container flex h-full flex-row items-center justify-center gap-12 pt-12
-                    text-center
-                "
+                class="relative container flex h-full flex-row items-center justify-center gap-12 pt-12 text-center"
             >
                 <div class="max-w-screen-md">
                     <div
-                        class="
-                            mx-auto flex w-fit mask-b-to-90% text-center font-title text-[13rem]
-                            tracking-[0.2em] text-primary
-                            *:leading-none
-                        "
+                        class="mx-auto flex w-fit mask-b-to-90% text-center font-title text-[13rem] tracking-[0.2em] text-primary *:leading-none"
                         anime
                     >
-                        <span>
-                            {
-                        </span>
-                        <span>
-                            }
-                        </span>
+                        <span> { </span>
+                        <span> } </span>
                     </div>
                     <SuperTitle
                         class="mb-8"
@@ -56,15 +37,14 @@
                         class="mb-8"
                         anime
                     >
-                        Estou aqui para ajudar você a criar produtos digitais incríveis. Vamos trabalhar juntos e construir algo verdadeiramente extraordinário! 😊
+                        Estou aqui para ajudar você a criar produtos digitais incríveis. Vamos
+                        trabalhar juntos e construir algo verdadeiramente extraordinário! 😊
                     </p>
                     <div
                         class="grid auto-cols-auto grid-flow-col justify-center gap-8"
                         anime
                     >
-                        <Button href="#quem-sou">
-                            Quem sou
-                        </Button>
+                        <Button href="#quem-sou"> Quem sou </Button>
                         <Button
                             :href="linkContato"
                             color="outline"
@@ -89,11 +69,7 @@
                     anime
                 />
                 <article
-                    class="
-                        relative z-10 mx-auto flex h-full max-w-screen-xs flex-col items-center
-                        justify-center gap-12 bg-background-100 p-6 clip-path-8
-                        lg:max-w-screen-lg lg:flex-row
-                    "
+                    class="relative z-10 mx-auto flex h-full max-w-screen-xs flex-col items-center justify-center gap-12 bg-background-100 p-6 clip-path-8 lg:max-w-screen-lg lg:flex-row"
                     anime
                 >
                     <div class="w-full max-w-screen-xs clip-path-8">
@@ -101,14 +77,9 @@
                             src="/images/presentation.png"
                             alt="Ryan"
                             anime
-                        >
+                        />
                     </div>
-                    <div
-                        class="
-                            w-full text-center
-                            lg:text-left
-                        "
-                    >
+                    <div class="w-full text-center lg:text-left">
                         <SuperTitle
                             aboveTitle="Óla, sou"
                             title="Ryan santos"
@@ -125,14 +96,14 @@
                             class="mb-8"
                             anime
                         >
-                            Sou apaixonado em criar aplicações web atraentes e fáceis de usar. Sou criativo e sempre estou procurando novas maneiras de melhorar minhas habilidades. Adoro aprender coisas novas e estou sempre disposto a enfrentar desafios.
+                            Sou apaixonado em criar aplicações web atraentes e fáceis de usar. Sou
+                            criativo e sempre estou procurando novas maneiras de melhorar minhas
+                            habilidades. Adoro aprender coisas novas e estou sempre disposto a
+                            enfrentar desafios.
                         </p>
                         <SocialMedia
                             anime
-                            class="
-                                justify-center
-                                lg:justify-start
-                            "
+                            class="justify-center lg:justify-start"
                         />
                     </div>
                 </article>
@@ -162,12 +133,7 @@
                     />
                     Clique no card para ver mais informação
                 </p>
-                <div
-                    class="
-                        flex flex-col gap-12
-                        lg:flex-row
-                    "
-                >
+                <div class="flex flex-col gap-12 lg:flex-row">
                     <Transition
                         enterFromClass="grid grid-cols-[0fr] grid-rows-[0fr] opacity-0"
                         enterToClass="grid grid-cols-[1fr] grid-rows-[1fr] opacity-100"
@@ -180,18 +146,10 @@
                             class="transition-all duration-500"
                         >
                             <div
-                                class="
-                                    w-full justify-items-start overflow-hidden bg-background-100 p-4
-                                    text-center clip-path-6
-                                    sm:p-8
-                                    lg:max-w-screen-sm lg:text-left
-                                "
+                                class="w-full justify-items-start overflow-hidden bg-background-100 p-4 text-center clip-path-6 sm:p-8 lg:max-w-screen-sm lg:text-left"
                             >
                                 <div
-                                    class="
-                                        mb-8 flex flex-row items-center justify-center gap-6
-                                        lg:justify-start
-                                    "
+                                    class="mb-8 flex flex-row items-center justify-center gap-6 lg:justify-start"
                                 >
                                     <Icon
                                         :name="knowledge.items[knowledge.activated!]?.icon"
@@ -201,25 +159,14 @@
                                         {{ knowledge.items[knowledge.activated!]?.name }}
                                     </h1>
                                 </div>
-                                <div
-                                    class="mb-8 flex flex-row items-center gap-6"
-                                >
-                                    <hr
-                                        class="
-                                            w-full
-                                            lg:hidden
-                                        "
-                                    >
-                                    <h5
-                                        class="font-bold whitespace-nowrap uppercase"
-                                    >
-                                        O que é?
-                                    </h5>
-                                    <hr class="w-full">
+                                <div class="mb-8 flex flex-row items-center gap-6">
+                                    <hr class="w-full lg:hidden" />
+                                    <h5 class="font-bold whitespace-nowrap uppercase">O que é?</h5>
+                                    <hr class="w-full" />
                                 </div>
                                 <p class="mb-8">
                                     {{ knowledge.items[knowledge.activated!]?.description }}
-                                    <br><br>
+                                    <br /><br />
                                     <a
                                         v-if="knowledge.items[knowledge.activated!]?.link"
                                         :href="knowledge.items[knowledge.activated!]?.link"
@@ -230,24 +177,16 @@
                                             name="fa6-solid:arrow-up-right-from-square"
                                             size="0.7rem"
                                             class="mr-1"
-                                        /> Saiba mais
+                                        />
+                                        Saiba mais
                                     </a>
                                 </p>
-                                <div
-                                    class="mb-8 flex flex-row items-center gap-6"
-                                >
-                                    <hr
-                                        class="
-                                            w-full
-                                            lg:hidden
-                                        "
-                                    >
-                                    <h5
-                                        class="font-bold whitespace-nowrap uppercase"
-                                    >
+                                <div class="mb-8 flex flex-row items-center gap-6">
+                                    <hr class="w-full lg:hidden" />
+                                    <h5 class="font-bold whitespace-nowrap uppercase">
                                         Grau de conhecimento
                                     </h5>
-                                    <hr class="w-full">
+                                    <hr class="w-full" />
                                 </div>
                                 <div class="mb-8 grid w-full grid-flow-col">
                                     <div
@@ -255,9 +194,9 @@
                                         :key="i"
                                         class="h-4 clip-path-4"
                                         :class="[
-                                            knowledge.items[knowledge.activated!]?.competence >= i ? `
-                                                bg-primary
-                                            ` : `bg-primary/20`,
+                                            knowledge.items[knowledge.activated!]?.competence >= i
+                                                ? `bg-primary`
+                                                : `bg-primary/20`,
                                             {
                                                 '[--clip-left:0]': i === 1,
                                                 '[--clip-right:100%]': i === 5
@@ -276,37 +215,26 @@
                         </div>
                     </Transition>
                     <div
-                        class="
-                            grid h-fit w-full grid-cols-2 gap-12
-                            md:grid-cols-3
+                        class="grid h-fit w-full grid-cols-2 gap-12 md:grid-cols-3"
+                        :class="
+                            knowledge.open
+                                ? `lg:grid-cols-3 2xl:grid-cols-4`
+                                : `lg:grid-cols-4 2xl:grid-cols-5`
                         "
-                        :class="knowledge.open ? `
-                            lg:grid-cols-3
-                            2xl:grid-cols-4
-                        ` : `
-                            lg:grid-cols-4
-                            2xl:grid-cols-5
-                        `"
                     >
                         <div
-                            v-for="value, key in knowledge.items"
+                            v-for="(value, key) in knowledge.items"
                             :key="key"
                             anime
                         >
                             <Button
                                 color="outline"
-                                class="
-                                    w-full
-                                    before:clip-path-6
-                                    after:clip-path-6
-                                "
+                                class="w-full before:clip-path-6 after:clip-path-6"
                                 noPadding
                                 :activated="knowledge.activated === key && knowledge.open"
                                 @click="knowledge.activate(key)"
                             >
-                                <div
-                                    class="relative flex grow flex-col items-center p-6"
-                                >
+                                <div class="relative flex grow flex-col items-center p-6">
                                     <Icon
                                         v-if="value.love"
                                         name="ph:heart-fill"
@@ -316,7 +244,10 @@
                                         :name="value.icon"
                                         size="5rem"
                                         class="mb-6 transition-all duration-300"
-                                        :class="{ 'grayscale group-hover/button:grayscale-0 group-[.activated]/button:grayscale-0': knowledge.open }"
+                                        :class="{
+                                            'grayscale group-hover/button:grayscale-0 group-[.activated]/button:grayscale-0':
+                                                knowledge.open
+                                        }"
                                     />
                                     {{ value.name }}
                                 </div>
@@ -344,11 +275,7 @@
                         href="https://dudomon.com"
                         target="_blank"
                         color="secondary"
-                        class="
-                            relative !p-0 text-center
-                            before:clip-path-8
-                            after:clip-path-8
-                        "
+                        class="relative !p-0 text-center before:clip-path-8 after:clip-path-8"
                         anime
                     >
                         <div class="flex max-w-md flex-col items-center">
@@ -357,18 +284,12 @@
                                     src="/images/projects/dudomon.jpg"
                                     alt=""
                                     class="clip-path-8"
-                                >
+                                />
                             </div>
                             <div class="p-4">
-                                <span class="text-sm opacity-50">
-                                    nome
-                                </span>
-                                <h1 class="mb-6 font-bold capitalize">
-                                    Dudomon
-                                </h1>
-                                <span class="text-sm opacity-50">
-                                    tecnologias
-                                </span>
+                                <span class="text-sm opacity-50"> nome </span>
+                                <h1 class="mb-6 font-bold capitalize">Dudomon</h1>
+                                <span class="text-sm opacity-50"> tecnologias </span>
                                 <div class="flex flex-row justify-center gap-4">
                                     <Icon
                                         name="vscode-icons:file-type-nuxt"
@@ -407,10 +328,7 @@
             containerAnime
         >
             <div
-                class="
-                    bg-primary p-4 py-12 text-center text-light clip-path-8
-                    md:px-12
-                "
+                class="bg-primary p-4 py-12 text-center text-light clip-path-8 md:px-12"
                 anime
             >
                 <SuperTitle
@@ -435,7 +353,7 @@
     const linkContato = "mailto:ryandossantosfelix22@gmail.com";
 
     class KnowledgeItem {
-        constructor (
+        constructor(
             public name: string,
             public competence: 1 | 2 | 3 | 4 | 5,
             public description: string,
@@ -546,11 +464,10 @@
             )
         ],
 
-        activate (item: number | boolean) {
+        activate(item: number | boolean) {
             if (typeof item === "boolean") {
                 this.open = item;
-            }
-            else {
+            } else {
                 this.open = true;
                 this.activated = item;
             }

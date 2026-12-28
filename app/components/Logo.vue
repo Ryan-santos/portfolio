@@ -4,9 +4,7 @@
         @mouseenter="width = overflow?.scrollWidth ?? 0"
         @mouseleave="width = 0"
     >
-        <span class="text-primary">
-            {
-        </span>
+        <span class="text-primary"> { </span>
         <span>
             R
             <span
@@ -18,9 +16,7 @@
                 YAN
             </span>
         </span>
-        <span class="text-primary">
-            }
-        </span>
+        <span class="text-primary"> } </span>
     </span>
 </template>
 

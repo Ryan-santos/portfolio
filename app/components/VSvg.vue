@@ -1,4 +1,3 @@
-<!-- eslint-disable vue/no-v-html -->
 <template>
     <span
         class="_SVG block"
@@ -10,12 +9,15 @@
 <script setup lang="ts">
     import { ref, watchEffect } from "vue";
 
-    const props = withDefaults(defineProps<{
-        name: string
-        currentcolor?: boolean
-    }>(), {
-        currentcolor: false
-    });
+    const props = withDefaults(
+        defineProps<{
+            name: string;
+            currentcolor?: boolean;
+        }>(),
+        {
+            currentcolor: false
+        }
+    );
 
     const icon = ref("");
 
@@ -28,11 +30,8 @@
 
             const rawIcon = await iconsImport[`/assets/svg/${props.name}.svg`]();
             icon.value = rawIcon;
-        }
-        catch {
-            console.error(
-                `[SVG] Svg '${props.name}' não existe em 'assets/svg'`
-            );
+        } catch {
+            console.error(`[SVG] Svg '${props.name}' não existe em 'assets/svg'`);
         }
     });
 </script>

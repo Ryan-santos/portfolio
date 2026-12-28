@@ -1,16 +1,9 @@
 import tailwindcss from "@tailwindcss/vite";
+
 import { name } from "./package.json";
 
 export default defineNuxtConfig({
-
-    modules: [
-        "@nuxt/eslint",
-        "@nuxt/fonts",
-        "@nuxtjs/color-mode",
-        "@vueuse/nuxt",
-        "nuxt-gtag",
-        "@nuxt/icon"
-    ],
+    modules: ["@nuxt/fonts", "@nuxtjs/color-mode", "@vueuse/nuxt", "nuxt-gtag", "@nuxt/icon"],
 
     devtools: {
         enabled: true
@@ -117,12 +110,6 @@ export default defineNuxtConfig({
 
     typescript: {
         strict: true
-    },
-
-    eslint: {
-        config: {
-            stylistic: true
-        }
     },
 
     fonts: {

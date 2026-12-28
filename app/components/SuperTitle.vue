@@ -15,7 +15,7 @@
 
 <script setup lang="ts">
     defineProps<{
-        aboveTitle?: string
-        title?: string
+        aboveTitle?: string;
+        title?: string;
     }>();
 </script>
