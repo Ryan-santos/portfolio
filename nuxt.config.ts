@@ -95,11 +95,17 @@ export default defineNuxtConfig({
 
     nitro: {
         preset: "cloudflare_module",
+        prerender: {
+            crawlLinks: true,
+            failOnError: true
+        },
         cloudflare: {
             deployConfig: true,
-            nodeCompat: true,
             wrangler: {
-                name
+                name,
+                assets: {
+                    not_found_handling: "404-page"
+                }
             }
         }
     },
