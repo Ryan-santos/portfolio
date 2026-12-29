@@ -27,10 +27,6 @@ export default defineNuxtConfig({
                     content: "pt-BR"
                 },
                 {
-                    name: "description",
-                    content: "Focado em desenvolver um Front-end poderoso e com alta qualidade."
-                },
-                {
                     name: "robots",
                     content: "all"
                 },
@@ -40,10 +36,22 @@ export default defineNuxtConfig({
                 },
                 {
                     property: "og:image",
-                    content: "/favicon/og.png"
-                }
+                    content: "https://ryancode.dev/favicon/og.png?v=2"
+                },
+                { property: "og:image:width", content: "1200" },
+                { property: "og:image:height", content: "630" },
+                {
+                    property: "og:image:alt",
+                    content: "Ryan Santos, arquiteto de front-end. ryancode.dev"
+                },
+                { name: "twitter:card", content: "summary_large_image" }
             ],
             link: [
+                {
+                    rel: "icon",
+                    type: "image/svg+xml",
+                    href: "/favicon/favicon.svg"
+                },
                 {
                     rel: "icon",
                     type: "image/x-icon",
@@ -53,30 +61,30 @@ export default defineNuxtConfig({
                     rel: "icon",
                     type: "image/png",
                     sizes: "16x16",
-                    href: "/favicon/favicon-16x16.png"
+                    href: "/favicon/16.png"
                 },
                 {
                     rel: "icon",
                     type: "image/png",
                     sizes: "32x32",
-                    href: "/favicon/favicon-32x32.png"
+                    href: "/favicon/32.png"
                 },
                 {
                     rel: "apple-touch-icon",
                     sizes: "180x180",
-                    href: "/favicon/apple-touch-icon.png"
+                    href: "/favicon/180.png"
                 },
                 {
                     rel: "icon",
                     type: "image/png",
                     sizes: "192x192",
-                    href: "/favicon/android-chrome-192x192.png"
+                    href: "/favicon/192.png"
                 },
                 {
                     rel: "icon",
                     type: "image/png",
                     sizes: "512x512",
-                    href: "/favicon/android-chrome-512x512.png"
+                    href: "/favicon/512.png"
                 }
             ]
         }
