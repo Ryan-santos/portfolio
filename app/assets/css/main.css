@@ -1,157 +1,488 @@
 @import "tailwindcss";
+@import "#rform/tailwindcss";
 
-@theme {
-    --font-sans: "Urbanist";
-    --font-title: "Arkhip";
+/* Valores do tema. Os que o visitante pode mudar são reescritos por `applyTheme` (app/utils/theme.ts). */
+:root {
+    color-scheme: dark;
 
-    --color-primary-base: #2250f4;
-    --color-secondary-base: #00dc82;
+    --primary: #2250f4;
+    --primary-fg: #ffffff;
+    --primary-text: #6081f7;
+    --primary-border: #2250f4;
+    --primary-inverse: #2250f4;
+    --secondary: #00dc82;
+    --secondary-fg: #0c0d13;
+    --secondary-text: #00dc82;
 
-    --color-primary: var(--color-primary-base);
-    --color-secondary: var(--color-secondary-base);
+    --corner: 10px;
+    --corner-small: min(calc(var(--corner) * 0.7), 14px);
+    --space: 4px;
 
-    --color-light: #ffffff;
-    --color-light-100: #eeeeee;
+    --body-font: "Onest", system-ui, sans-serif;
+    --heading-font: "Lexend Exa", var(--body-font);
+    --heading-weight: 400;
+    --heading-tracking: -0.055em;
+    --measure-font: "JetBrains Mono", ui-monospace, Consolas, monospace;
 
-    --color-dark: #0c0d13;
-    --color-dark-100: #18191f;
+    --background: #0c0d13;
+    --surface: #13151d;
+    --surface-strong: #1c1f2a;
+    --line: #2a2e3b;
+    --line-strong: #485066;
+    --guide: #313747;
+    --foreground: #eef0f6;
+    --muted: #a4abbd;
+    --device: #08090d;
+    --elevation: 0 12px 40px rgb(0 0 0 / 0.5);
 
-    --color-background: light-dark(var(--color-light), var(--color-dark));
-    --color-background-100: light-dark(var(--color-light-100), var(--color-dark-100));
-    --color-contrast: light-dark(var(--color-dark), var(--color-light));
-    --color-contrast-100: light-dark(var(--color-dark-100), var(--color-light-100));
+    /* Borda do botão de contorno: mais apagada que a dos campos. */
+    --line-button: color-mix(in srgb, var(--line-strong) 60%, var(--surface));
 
-    --scrollbar-color-thumb: var(--color-contrast-100);
-    --scrollbar-color-track: var(--color-background-100);
-    --scrollbar-width: thin;
-    --scrollbar-radius: 0.3125rem;
-    --scrollbar-size: 0.625rem;
+    --nav-height: 60px;
+    /* Largura que o painel de personalização tira da página; só com espaço para os dois. */
+    --panel: 0px;
+    --panel-from: 100% 0;
+    /* Margem até a guia, sempre em pixel inteiro: meio pixel borra a linha. */
+    --rail: max(40px, round(down, (100% - 1180px) / 2, 1px));
+    --gutter: 36px;
 
-    --breakpoint-xs: 30rem;
+    /* O tracejado é um gradiente repetido: mesmo ritmo na horizontal e na vertical. */
+    --dash-x: repeating-linear-gradient(90deg, var(--guide) 0 5px, transparent 5px 9px);
+    --dash-y: repeating-linear-gradient(var(--guide) 0 5px, transparent 5px 9px);
 }
 
-@layer base {
+:root[data-theme="light"] {
+    color-scheme: light;
+
+    --background: #f6f7fa;
+    --surface: #ffffff;
+    --surface-strong: #e9ecf3;
+    --line: #d5dae5;
+    --line-strong: #97a0b5;
+    --guide: #c3c9d7;
+    --foreground: #0c0d13;
+    --muted: #535b6e;
+    --elevation: 0 12px 36px rgb(20 28 60 / 0.18);
+}
+
+/* Mesma largura de `docked`, em useCustomizerPanel.ts. */
+@media (width >= 1240px) {
+    /* As classes da transição ficam de fora para a página e o painel partirem no mesmo quadro. */
+    :root:has(#customizer:not(.panel-enter-from, .panel-leave-to)) {
+        --panel: 352px;
+    }
+}
+
+@media (width <= 860px) {
     :root {
-        color-scheme: light;
-        animation: 20s linear infinite swap-colors;
+        --rail: 24px;
+        --gutter: 24px;
+    }
+}
+
+@media (width <= 600px) {
+    :root {
+        --panel-from: 0 100%;
+        --rail: 10px;
+        --gutter: 14px;
+    }
+}
+
+@theme inline {
+    --font-sans: var(--body-font);
+    --font-title: var(--heading-font);
+    --font-mono: var(--measure-font);
+
+    --color-background: var(--background);
+    --color-surface: var(--surface);
+    --color-surface-strong: var(--surface-strong);
+    --color-line: var(--line);
+    --color-line-strong: var(--line-strong);
+    --color-foreground: var(--foreground);
+    --color-muted: var(--muted);
+    --color-device: var(--device);
+
+    --color-primary: var(--primary);
+    --color-primary-fg: var(--primary-fg);
+    --color-primary-text: var(--primary-text);
+    --color-primary-border: var(--primary-border);
+    --color-primary-inverse: var(--primary-inverse);
+    --color-secondary: var(--secondary);
+    --color-secondary-fg: var(--secondary-fg);
+    --color-secondary-text: var(--secondary-text);
+
+    --radius-base: var(--corner);
+    --radius-small: var(--corner-small);
+    --shadow-elevation: var(--elevation);
+
+    /* A navbar olha a tela; o resto da página olha a largura do conteúdo (`@container app`). */
+    --breakpoint-xs: 601px;
+    --breakpoint-nav: 861px;
+    --breakpoint-dock: 1240px;
+    --container-wide: 1241px;
+    --container-mid: 1001px;
+    --container-stack: 821px;
+    --container-tiny: 521px;
+
+    --text-section: clamp(27px, 3.1cqi, 42px);
+    --text-page: clamp(34px, 5.6cqi, 76px);
+}
+
+@layer rform {
+    :root {
+        --rf-color-background: var(--surface);
+        --rf-color-background-100: var(--background);
+        --rf-color-background-200: var(--surface);
+        --rf-color-background-300: var(--surface-strong);
+        --rf-color-contrast: var(--foreground);
+        --rf-color-border: var(--line-strong);
+        --rf-color-primary: var(--primary);
+        --rf-color-primary-fg: var(--primary-fg);
+        --rf-color-success: var(--primary);
+        --rf-radius-sm: var(--corner-small);
+        --rf-radius-md: var(--corner-small);
+        --rf-radius-lg: var(--corner-small);
+        --rf-radius-xl: var(--corner-small);
+        --rf-radius-2xl: var(--corner-small);
+    }
+}
+
+@custom-variant motion (:root[data-motion="on"] &);
+
+@layer base {
+    html {
+        scroll-padding-top: calc(var(--nav-height) - 1px);
     }
 
-    :root.dark {
-        color-scheme: dark;
-    }
-
-    @keyframes swap-colors {
-        to {
-            --color-primary: var(--color-secondary-base);
-            --color-secondary: var(--color-primary-base);
-        }
-    }
-
-    *::selection {
-        @apply bg-primary text-light;
-    }
-
-    @supports (scrollbar-width: auto) {
-        * {
-            scrollbar-color: var(--scrollbar-color-thumb) var(--scrollbar-color-track);
-            scrollbar-width: var(--scrollbar-width);
-        }
-    }
-
-    @supports selector(::-webkit-scrollbar) {
-        *::-webkit-scrollbar {
-            width: var(--scrollbar-size);
-        }
-
-        *::-webkit-scrollbar-track {
-            background-color: var(--scrollbar-color-track);
-            border-radius: var(--scrollbar-radius);
-        }
-
-        *::-webkit-scrollbar-thumb {
-            background: var(--scrollbar-color-thumb);
-            border-radius: var(--scrollbar-radius);
-        }
+    :root[data-motion="on"] {
+        scroll-behavior: smooth;
     }
 
     body {
-        @apply bg-background text-center text-base text-contrast transition-colors duration-500 sm:text-left;
+        @apply relative overflow-x-clip bg-background font-sans text-[16px]/[1.6] text-foreground;
+
+        padding-top: var(--nav-height);
+        padding-right: var(--panel);
     }
 
-    h1 {
-        @apply sm:text-4xl;
+    button:not(:disabled) {
+        cursor: pointer;
     }
 
-    h1,
-    h2 {
-        @apply text-3xl;
+    ::selection {
+        @apply bg-primary text-primary-fg;
     }
 
-    h3 {
-        @apply text-2xl;
+    :focus-visible {
+        border-radius: var(--corner-small);
+        outline: 2px solid var(--primary-text);
+        outline-offset: 3px;
     }
 
-    h4 {
-        @apply text-xl;
+    /* Recebe foco só por código, ao trocar de página. */
+    [tabindex="-1"]:focus {
+        outline: none;
     }
 
-    h5 {
-        @apply text-lg;
-    }
-
-    h6,
-    p {
-        @apply text-base;
-    }
-
-    button,
-    a {
-        @apply select-none;
-    }
-
-    button:disabled {
-        @apply opacity-60;
-    }
-
-    hr {
-        @apply border-t border-current opacity-20;
-    }
-
-    [containerAnime] [anime] {
-        @apply translate-y-12 opacity-0 transition-all duration-500 ease-[cubic-bezier(0.250,0.460,0.450,0.940)];
-    }
-
-    [containerAnime] [anime]._ANIME {
-        @apply translate-none opacity-100;
+    :root[data-theme="light"] .only-dark,
+    :root:not([data-theme="light"]) .only-light {
+        display: none;
     }
 }
 
-@utility container {
-    margin-inline: auto;
-    padding-inline: 2rem;
+/*
+ * Ao abrir uma lista, o rform trava a rolagem com estilo direto no `body` e troca o recuo do
+ * painel pela largura da barra de rolagem: a página saltava. Com o painel aberto, a trava não vale.
+ */
+:root:has(#customizer) body {
+    position: relative !important;
+    inset: auto !important;
+    width: auto !important;
+    padding-right: var(--panel) !important;
+    padding-left: 0 !important;
+    overflow: clip visible !important;
 }
 
-@utility link {
-    @apply underline underline-offset-4 transition-all duration-300 hover:text-primary;
+@utility rail-x {
+    padding-inline: var(--rail);
 }
 
-@utility clip-path-* {
-    --clip: calc(var(--spacing) * --value(integer));
-    --clip-left: var(--clip);
-    --clip-right: calc(100% - var(--clip));
-
-    clip-path: polygon(
-        0px var(--clip-left),
-        var(--clip-left) 0px,
-        100% 0px,
-        100% var(--clip-right),
-        var(--clip-right) 100%,
-        0px 100%
-    );
+@utility rail-text-x {
+    padding-inline: calc(var(--rail) + var(--gutter));
 }
 
-@custom-variant activated {
-    &:where(.active, .activated) {
-        @slot;
+@utility gutter-x {
+    padding-inline: var(--gutter);
+}
+
+@utility gutter-l-wide {
+    padding-left: calc(var(--gutter) * 1.7);
+}
+
+/* Espaço que segue o "Espaçamento" do painel: `flow-py-24` = 24 unidades (96 px no normal). */
+@utility flow-py-* {
+    padding-block: calc(var(--space) * --value(integer));
+}
+
+@utility flow-pt-* {
+    padding-top: calc(var(--space) * --value(integer));
+}
+
+@utility flow-pb-* {
+    padding-bottom: calc(var(--space) * --value(integer));
+}
+
+@utility flow-mt-* {
+    margin-top: calc(var(--space) * --value(integer));
+}
+
+@utility flow-mb-* {
+    margin-bottom: calc(var(--space) * --value(integer));
+}
+
+@utility flow-gap-* {
+    gap: calc(var(--space) * --value(integer));
+}
+
+@utility flow-h-* {
+    height: calc(var(--space) * --value(integer));
+}
+
+@utility flow-min-h-* {
+    min-height: calc(var(--space) * --value(integer));
+}
+
+@utility dash-top {
+    background: var(--dash-x) top / 100% 1px no-repeat;
+}
+
+@utility dash-x {
+    background: var(--dash-x);
+}
+
+@utility dash-y {
+    background: var(--dash-y);
+}
+
+@utility handle {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border: 1px solid var(--primary-text);
+    background: var(--background);
+}
+
+@utility heading {
+    font-family: var(--heading-font);
+    font-weight: var(--heading-weight);
+    line-height: 1.15;
+    letter-spacing: var(--heading-tracking);
+    text-wrap: balance;
+}
+
+/*
+ * O efeito de todo botão ao passar o mouse e ao apertar. Só a cor muda: `--fill` é o fundo em
+ * repouso e `--tone`, a cor do realce. O que já está escolhido não reage.
+ */
+@utility pressable {
+    &:hover:not([aria-pressed="true"], :has(:checked)) {
+        border-color: var(--tone, var(--primary-text));
+        background-color: color-mix(
+            in srgb,
+            var(--tone, var(--primary-text)) 14%,
+            var(--fill, transparent)
+        );
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--tone, var(--primary-text)) 24%, transparent);
+    }
+
+    :root[data-motion="on"] & {
+        transition:
+            color 0.2s,
+            background-color 0.2s,
+            border-color 0.2s,
+            box-shadow 0.2s,
+            scale 0.2s;
+
+        &:active {
+            scale: 0.97;
+        }
+    }
+}
+
+@utility outlined {
+    --fill: var(--surface);
+
+    border: 1px solid var(--edge, var(--line-strong));
+    background-color: var(--fill);
+}
+
+/* Página, navbar e painel andam juntos: mesma duração e mesma curva. */
+:root[data-motion="on"] {
+    --panel-motion: 0.36s cubic-bezier(0.3, 0, 0.1, 1);
+
+    body {
+        transition: padding-right var(--panel-motion);
+    }
+
+    .navbar {
+        transition: right var(--panel-motion);
+    }
+
+    :is(.panel-enter-active, .panel-leave-active) {
+        transition: translate var(--panel-motion);
+    }
+
+    :is(.backdrop-enter-active, .backdrop-leave-active) {
+        transition: opacity 0.3s;
+    }
+}
+
+.panel-enter-from,
+.panel-leave-to {
+    translate: var(--panel-from);
+}
+
+.backdrop-enter-from,
+.backdrop-leave-to {
+    opacity: 0;
+}
+
+::view-transition-group(*) {
+    animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+    animation-duration: 0.42s;
+}
+
+/* A navbar fica parada, por cima. */
+::view-transition-group(nav) {
+    z-index: 5;
+    backdrop-filter: blur(16px) saturate(1.5);
+}
+
+::view-transition-old(root) {
+    animation: page-leave 0.18s ease-in both;
+}
+
+::view-transition-new(root) {
+    animation: page-enter 0.34s 0.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+::view-transition-group(project-cover) {
+    overflow: clip;
+    border-radius: var(--corner);
+}
+
+::view-transition-old(project-cover),
+::view-transition-new(project-cover) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+}
+
+::view-transition-old(project-title),
+::view-transition-new(project-title) {
+    width: auto;
+    height: 100%;
+}
+
+/* Tema e cor: a página nova abre em círculo a partir do clique, com a borda desfocada. */
+@property --circle {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+
+:root[data-transition="theme"] {
+    --circle-blur: 140px;
+    --circle-motion: theme-circle 1.1s cubic-bezier(0.4, 0, 0.2, 1) both;
+
+    /* Sem isto as duas telas se somariam na borda, que clarearia. */
+    &::view-transition-old(root),
+    &::view-transition-new(root) {
+        mix-blend-mode: normal;
+    }
+
+    &::view-transition-old(root) {
+        animation: none;
+    }
+
+    &::view-transition-new(root) {
+        animation: var(--circle-motion);
+        mask: radial-gradient(
+            circle at var(--circle-x) var(--circle-y),
+            black calc(var(--circle) - var(--circle-blur)),
+            transparent var(--circle)
+        );
+    }
+
+    /* Onda com as cores novas: entre dois temas escuros, só o círculo quase não se nota. */
+    .theme-wave {
+        view-transition-name: theme-wave;
+    }
+
+    &::view-transition-group(theme-wave) {
+        z-index: 10;
+        inset: 0;
+        transform: none;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+            circle at var(--circle-x) var(--circle-y),
+            transparent calc(var(--circle) - 380px),
+            color-mix(in srgb, var(--secondary-text) 45%, transparent) calc(var(--circle) - 210px),
+            color-mix(in srgb, var(--primary-border) 80%, transparent) calc(var(--circle) - 90px),
+            transparent var(--circle)
+        );
+        animation: var(--circle-motion);
+    }
+
+    &::view-transition-image-pair(theme-wave) {
+        display: none;
+    }
+}
+
+:root[data-transition="skill"]::view-transition-old(root),
+:root[data-transition="skill"]::view-transition-new(root) {
+    animation-name: none;
+    animation-duration: 0.2s;
+}
+
+:root[data-transition="skill"]::view-transition-group(*) {
+    animation-duration: 0.3s;
+}
+
+/* Na troca de página o painel aberto fica parado, por cima de tudo. */
+::view-transition-group(customizer) {
+    z-index: 6;
+}
+
+@keyframes page-leave {
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes page-enter {
+    from {
+        translate: 0 18px;
+        opacity: 0;
+    }
+}
+
+@keyframes theme-circle {
+    from {
+        --circle: 0px;
+    }
+
+    to {
+        --circle: calc(var(--circle-radius) + 380px);
+    }
+}
+
+/* O ícone de uma cor é um fundo com máscara, e o alto contraste do sistema apagaria a cor dele. */
+@media (forced-colors: active) {
+    .iconify:not([class*="i-tech"]) {
+        forced-color-adjust: none;
+        background-color: CanvasText;
     }
 }
