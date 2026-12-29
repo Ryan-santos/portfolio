@@ -1,0 +1,89 @@
+title: Conhecimentos
+
+# Quantos do começo da lista ganham destaque.
+featured: 4
+
+# level: de 1 a 5. usage: "mais de N anos" para o que uso hoje, "entre X e Y" para o que já usei.
+items:
+    - name: Vue.js
+      level: 5
+      favorite: true
+      description: Uso desde 2022, quando comecei a trabalhar com front-end. É a base de todos os meus projetos atuais.
+      docs: https://vuejs.org
+      usage: mais de 4 anos
+
+    - name: Nuxt
+      level: 5
+      favorite: true
+      description: É o framework que mais uso. Fiz com ele este site, o Cobrei e o rform, que é um módulo para o próprio Nuxt.
+      docs: https://nuxt.com
+      usage: mais de 3 anos
+
+    - name: TypeScript
+      level: 5
+      description: Uso no trabalho e nos projetos pessoais. No rform, o tipo dos dados sai do próprio campo do formulário.
+      docs: https://www.typescriptlang.org
+      usage: mais de 3 anos
+
+    - name: Tailwind CSS
+      level: 5
+      favorite: true
+      description: Uso desde 2023, da primeira versão deste site aos componentes próprios do Cobrei.
+      docs: https://tailwindcss.com
+      usage: mais de 3 anos
+
+    - name: JavaScript
+      level: 5
+      description: Trabalho com ele desde 2022. Hoje escrevo quase tudo em TypeScript.
+      docs: https://developer.mozilla.org/pt-BR/docs/Web/JavaScript
+      usage: mais de 4 anos
+
+    - name: Node.js
+      level: 5
+      description: Uso no desenvolvimento dos meus projetos em Nuxt. No Cobrei, também escrevi a API.
+      docs: https://nodejs.org
+      usage: mais de 3 anos
+
+    - name: HTML
+      level: 5
+      description: Estudo desde 2021 e usei no trabalho em sites e landing pages responsivas.
+      docs: https://developer.mozilla.org/pt-BR/docs/Web/HTML
+      usage: mais de 5 anos
+
+    - name: CSS
+      level: 5
+      description: Comecei em 2021, com cursos de layout responsivo. Hoje faço temas claro e escuro e animações nos meus apps.
+      docs: https://developer.mozilla.org/pt-BR/docs/Web/CSS
+      usage: mais de 5 anos
+
+    - name: Git
+      level: 5
+      description: Uso no trabalho desde o primeiro emprego na área e em todos os meus projetos pessoais.
+      docs: https://git-scm.com
+      usage: mais de 4 anos
+
+    - name: Git Flow
+      level: 5
+      description: Organizo versões e entregas com ele desde 2023.
+      docs: https://nvie.com/posts/a-successful-git-branching-model/
+      usage: mais de 3 anos
+
+    - name: Figma
+      level: 3
+      description: Uso desde 2023, no trabalho em conjunto com times de design.
+      docs: https://www.figma.com
+      usage: mais de 3 anos
+
+    - name: PHP
+      level: 2
+      description: Tive experiência prática no meu primeiro emprego na área.
+      docs: https://www.php.net
+      usage: entre 2022 e 2023
+
+    - name: Laravel
+      level: 1
+      description: Usei junto com PHP no meu primeiro emprego na área.
+      docs: https://laravel.com
+      usage: entre 2022 e 2023
+
+others: Em 2026 também usei Zod e Vitest no Cobrei e no rform, e Cloudflare Workers e Tauri no Cobrei.

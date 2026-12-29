@@ -1,0 +1,29 @@
+title: Trajetória
+
+# Sem `end`, é o emprego atual. O resumo tem no máximo 4 linhas na página.
+jobs:
+    - company: Atendas
+      logo: /images/companies/atendas.svg
+      role: Arquiteto de Front-end
+      start: set/2025
+      duration: 1 ano e 4 meses
+      summary: Lidero uma equipe e cuido da arquitetura do front-end de uma plataforma de vendas. Meu objetivo é entregar telas claras e fáceis de usar.
+      techs: [Nuxt, Vue, TypeScript, Tailwind]
+
+    - company: Lídmo
+      logo: /images/companies/lidmo.svg
+      role: Desenvolvedor Front-end
+      start: nov/2023
+      end: set/2025
+      duration: 1 ano e 11 meses
+      summary: Criei aplicações web com APIs REST e dados em tempo real. O objetivo era levar o design para a tela, junto dos times de design e back-end.
+      techs: [Nuxt, Vue, TypeScript, Tailwind]
+
+    - company: BMA Soluções Digitais
+      logo: /images/companies/bma.png
+      role: Desenvolvedor web front-end
+      start: mar/2022
+      end: set/2023
+      duration: 1 ano e 7 meses
+      summary: Meu primeiro emprego na área. Criei sites e landing pages, com o objetivo de funcionarem bem em qualquer tamanho de tela.
+      techs: [Vue, Bootstrap, Laravel, PHP]

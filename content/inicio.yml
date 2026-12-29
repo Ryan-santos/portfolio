@@ -1,0 +1,12 @@
+seo:
+    title: Ryan Santos, arquiteto de front-end
+    description: Portfólio de Ryan Santos, arquiteto de front-end que trabalha com Vue, Nuxt e TypeScript.
+
+# As palavras se revezam depois da fixa. A primeira é a que fica quando não há movimento.
+title:
+    fixed: Desenvolvendo
+    words: [ideias, soluções, produtos, automações]
+
+intro: Sou Ryan Santos, arquiteto de front-end. Trabalho com Vue, Nuxt e TypeScript, e tenho mais de 4 anos de carreira.
+
+featured: Projetos em destaque
