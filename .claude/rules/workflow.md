@@ -31,4 +31,4 @@ Só quando o Ryan pedir, com apenas os arquivos da tarefa. O formato é o do his
 
 Outros pares usados: `:lipstick: feat`, `:recycle: refactor`, `:wrench: chore`, `:bricks: ci`, `:sparkles: feat`. Nome de pacote, arquivo ou código vai entre crases. O corpo é opcional e explica o porquê.
 
-O trabalho fica em `develop`. Versão nova sai por `release/x.y.z` (Git Flow) até `main`.
+O trabalho fica em `main`. Para publicar, suba a `version` do `package.json`, faça o commit e envie a tag `vx.y.z` com o mesmo número. Só a tag dispara o deploy.

@@ -1,9 +1,8 @@
 name: Deploy
 
 on:
-    workflow_dispatch:
     push:
-        branches: ["*"]
+        tags: ["v*"]
 
 jobs:
     build:
@@ -41,13 +40,6 @@ jobs:
                 CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
               run: |
                   pnpm add -g --allow-build=esbuild --allow-build=workerd --allow-build=sharp wrangler
-                 
-                  BRANCH_NAME=${GITHUB_REF##*/}
-                
-                  if [ "$BRANCH_NAME" = "main" ]; then
-                    VERSION_ID=$(wrangler --cwd .output/ versions upload --tag ${{ steps.version.outputs.VERSION }} | grep -oP 'Version ID: \K[a-f0-9-]+')
-                    wrangler --cwd .output/ versions deploy ${VERSION_ID}@100% -y
-                  else
-                    wrangler --cwd .output/ versions upload --preview-alias $BRANCH_NAME
-                  fi
-        
+
+                  VERSION_ID=$(wrangler --cwd .output/ versions upload --tag ${{ steps.version.outputs.VERSION }} | grep -oP 'Version ID: \K[a-f0-9-]+')
+                  wrangler --cwd .output/ versions deploy ${VERSION_ID}@100% -y
