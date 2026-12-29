@@ -53,7 +53,7 @@ Para criar, mudar ou revisar algo visual, use a skill [ui](skills/ui/SKILL.md).
 
 ## Nunca
 
-- Commit, push, troca de branch ou deploy sem o Ryan pedir. **Push de tag `v*` publica o site**. Push de branch não publica, mas o código fica visível no repositório.
+- Commit, push, troca de branch ou deploy sem o Ryan pedir. **Push de tag `v*` e deploy manual publicam o site**. Push de branch não publica, mas o código fica visível no repositório.
 - Python. Script é em Node.js, e arquivo temporário fica fora do projeto.
 - Cor em hex solta em componente ([design-tokens](rules/design-tokens.md)).
 - Dado pessoal ou de trabalho que o site ainda não mostra ([content](rules/content.md)).

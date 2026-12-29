@@ -1,6 +1,7 @@
 name: Deploy
 
 on:
+    workflow_dispatch:
     push:
         tags: ["v*"]
 
@@ -39,7 +40,5 @@ jobs:
                 CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
                 CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
               run: |
-                  pnpm add -g --allow-build=esbuild --allow-build=workerd --allow-build=sharp wrangler
-
-                  VERSION_ID=$(wrangler --cwd .output/ versions upload --tag ${{ steps.version.outputs.VERSION }} | grep -oP 'Version ID: \K[a-f0-9-]+')
-                  wrangler --cwd .output/ versions deploy ${VERSION_ID}@100% -y
+                  VERSION_ID=$(pnpm exec wrangler --cwd .output/ versions upload --tag ${{ steps.version.outputs.VERSION }} | grep -oP 'Version ID: \K[a-f0-9-]+')
+                  pnpm exec wrangler --cwd .output/ versions deploy ${VERSION_ID}@100% -y
