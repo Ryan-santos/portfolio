@@ -1,6 +1,6 @@
 ---
 title: Quem sou
-role: Arquiteto de Front-end, mais de 4 anos de carreira
+role: Arquiteto de Front-end, com mais de 4 anos de carreira
 photo: Ryan Santos, de camiseta preta, em um fundo azul-escuro
 ---
 
