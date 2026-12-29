@@ -1,0 +1,25 @@
+/** Nome como aparece no texto e arquivo em `app/assets/icons/techs`. */
+export const techs: Record<string, string> = {
+    Bootstrap: "bootstrap",
+    "Cloudflare Workers": "cloudflare",
+    CSS: "css",
+    Figma: "figma",
+    Git: "git",
+    "Git Flow": "git",
+    HTML: "html",
+    JavaScript: "javascript",
+    Laravel: "laravel",
+    "Node.js": "node",
+    npm: "npm",
+    Nuxt: "nuxt",
+    PHP: "php",
+    Supabase: "supabase",
+    Tailwind: "tailwind",
+    "Tailwind CSS": "tailwind",
+    Tauri: "tauri",
+    TypeScript: "typescript",
+    Vitest: "vitest",
+    Vue: "vue",
+    "Vue.js": "vue",
+    Zod: "zod"
+};
